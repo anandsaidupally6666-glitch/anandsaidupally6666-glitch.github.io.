@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KP Dairy — Fresh from the farm, every morning</title>
+  <meta name="description" content="KP Dairy brings fresh milk, curd, paneer, ghee and butter from local farms to your doorstep every morning." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf6ec;
+      --milk: #ffffff;
+      --ink: #1f3a5f;
+      --ink-soft: #4a6181;
+      --butter: #f2c94c;
+      --grass: #5b8a4a;
+      --line: #e6dcc6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Outfit", system-ui, sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.05; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+    /* Nav */
+    nav { padding: 1.5rem 0; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.5rem; text-decoration: none; letter-spacing: -0.02em; }
+    .logo span { color: var(--grass); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; font-weight: 400; font-size: 0.95rem; }
+    nav ul a:hover { color: var(--grass); }
+
+    /* Hero */
+    .hero { position: relative; padding: 4rem 0 9rem; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.78rem; font-weight: 600; color: var(--grass); margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(3rem, 7vw, 5.75rem); font-weight: 800; letter-spacing: -0.035em; }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--ink-soft); }
+    .hero p.lead { font-size: 1.2rem; max-width: 34ch; margin: 1.75rem 0 2.25rem; color: var(--ink-soft); }
+    .btn { display: inline-block; background: var(--ink); color: var(--cream); padding: 0.95rem 1.8rem; border-radius: 999px; text-decoration: none; font-weight: 600; transition: transform .2s, background .2s; }
+    .btn:hover { background: var(--grass); transform: translateY(-2px); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); margin-left: 0.75rem; }
+    .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+
+    .bottle-stage { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+    .sun { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe79a, var(--butter) 70%); }
+    .bottle-stage svg { position: relative; width: 62%; filter: drop-shadow(0 30px 30px rgba(31,58,95,.18)); animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-12px) rotate(-2deg); } }
+
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 120px; }
+
+    /* Products */
+    .products { background: var(--milk); padding: 5rem 0 6rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .section-head h2 { font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.02em; }
+    .section-head p { max-width: 38ch; color: var(--ink-soft); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .card { border: 1px solid var(--line); border-radius: 20px; padding: 2rem; background: var(--cream); transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(31,58,95,.35); }
+    .card .icon { font-size: 2.25rem; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card p { color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* Promise */
+    .promise { padding: 6rem 0; }
+    .promise .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .promise h2 { font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.02em; }
+    .promise h2 em { color: var(--grass); }
+    .steps { list-style: none; counter-reset: s; display: grid; gap: 1.75rem; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+    .steps li::before { content: "0" counter(s); font-family: "Fraunces", serif; font-size: 1.75rem; font-weight: 800; color: var(--butter); -webkit-text-stroke: 1px var(--ink); }
+    .steps strong { display: block; font-weight: 600; font-size: 1.1rem; margin-bottom: .2rem; }
+    .steps span { color: var(--ink-soft); }
+
+    /* CTA */
+    .cta { background: var(--ink); color: var(--cream); padding: 5rem 0; text-align: center; }
+    .cta h2 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .cta p { color: #c9d5e6; max-width: 46ch; margin: 0 auto 2rem; font-size: 1.1rem; }
+    .cta .btn { background: var(--butter); color: var(--ink); }
+    .cta .btn:hover { background: var(--cream); }
+
+    footer { padding: 2rem 0; font-size: 0.9rem; color: var(--ink-soft); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+      .hero { padding-bottom: 7rem; }
+      .hero .wrap, .promise .wrap { grid-template-columns: 1fr; }
+      .bottle-stage { max-width: 340px; margin: 0 auto; }
+      .grid { grid-template-columns: 1fr; }
+      .btn.ghost { margin: 0.75rem 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bottle-stage svg { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="/">KP <span>Dairy</span></a>
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#promise">Our promise</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Farm fresh · Delivered daily</p>
+        <h1>Pure milk,<br /><em>poured</em> fresh<br />every morning.</h1>
+        <p class="lead">KP Dairy brings wholesome milk and dairy goods from local farms straight to your doorstep. No shortcuts, nothing added.</p>
+        <a class="btn" href="#contact">Start your delivery</a>
+        <a class="btn ghost" href="#products">See products</a>
+      </div>
+      <div class="bottle-stage" aria-hidden="true">
+        <div class="sun"></div>
+        <svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="42" y="6" width="36" height="16" rx="4" fill="#1f3a5f" />
+          <path d="M44 22h32v20l18 30v104a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14V72l18-30z" fill="#ffffff" stroke="#1f3a5f" stroke-width="3" />
+          <rect x="26" y="96" width="68" height="46" fill="#5b8a4a" />
+          <text x="60" y="118" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="16" fill="#fbf6ec">KP</text>
+          <text x="60" y="134" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="8" letter-spacing="2" fill="#fbf6ec">DAIRY</text>
+        </svg>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60c180 40 360 60 540 40s360-80 540-70 270 50 360 60v90H0z" fill="#ffffff" />
+    </svg>
+  </header>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From our farm<br />to your table</h2>
+        <p>Everything is made in small batches from milk collected the same morning.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">🥛</div><h3>Fresh Milk</h3><p>Full cream and toned milk, chilled within hours of milking and delivered before breakfast.</p></article>
+        <article class="card"><div class="icon">🍶</div><h3>Thick Curd</h3><p>Set the traditional way for a creamy texture and a mild, natural tang.</p></article>
+        <article class="card"><div class="icon">🧀</div><h3>Soft Paneer</h3><p>Pressed fresh every day, soft enough to melt into curries or grill straight up.</p></article>
+        <article class="card"><div class="icon">🫙</div><h3>Pure Ghee</h3><p>Slow-cooked from cultured butter for a deep, golden, nutty aroma.</p></article>
+        <article class="card"><div class="icon">🧈</div><h3>White Butter</h3><p>Hand-churned and unsalted, just like it was made at home.</p></article>
+        <article class="card"><div class="icon">🥤</div><h3>Buttermilk</h3><p>Light, spiced and cooling, the perfect drink for a warm afternoon.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="wrap">
+      <h2>Simple, honest<br /><em>dairy</em>, the way<br />it should be.</h2>
+      <ol class="steps">
+        <li><div><strong>Healthy, well-cared-for cows</strong><span>Our herds graze on open pasture and get plenty of care and attention.</span></div></li>
+        <li><div><strong>Collected every morning</strong><span>Milk is collected fresh and chilled right away to keep it pure.</span></div></li>
+        <li><div><strong>Nothing added</strong><span>No preservatives, no thickeners, no shortcuts. Just dairy.</span></div></li>
+        <li><div><strong>At your door by sunrise</strong><span>Reliable daily delivery, so your morning chai is never without milk.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Get fresh dairy delivered.</h2>
+      <p>Get in touch to set up a daily delivery or place a one-time order. We'd love to serve your family.</p>
+      <a class="btn" href="#contact">Contact us</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y"></span> KP Dairy. Fresh every day.</span>
+      <span>Made with care, from farm to table.</span>
+    </div>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
